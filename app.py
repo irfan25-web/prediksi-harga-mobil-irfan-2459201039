@@ -413,6 +413,28 @@ with kanan:
         </div>
         """, unsafe_allow_html=True)
 
+    st.markdown("""
+    <div class="info">
+        <h3>ⓘ Tentang Sistem</h3>
+
+        <p>
+            Menggunakan algoritma Random Forest Regression
+            untuk memprediksi harga mobil bekas berdasarkan
+            spesifikasi kendaraan.
+        </p>
+
+        <hr>
+
+        <b>📊 Dataset</b>
+        <p>Iklan mobil bekas OLX tahun 2019.</p>
+
+        <b>⚙️ Metode</b>
+        <p>Random Forest Regression.</p>
+
+        <b>🎯 Tujuan</b>
+        <p>Memberikan estimasi harga mobil bekas.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ==========================================
 # FOOTER
