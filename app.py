@@ -27,11 +27,7 @@ MODEL_PATH = os.path.join(
 try:
     model = joblib.load(MODEL_PATH)
 except FileNotFoundError:
-    st.error(
-        "File model tidak ditemukan! "
-        "Pastikan model_prediksi_harga_mobil.pkl "
-        "berada dalam folder yang sama dengan app.py."
-    )
+    st.error("File model_prediksi_harga_mobil.pkl tidak ditemukan.")
     st.stop()
 except Exception as e:
     st.error(f"Gagal memuat model: {e}")
@@ -125,6 +121,19 @@ header {
     color: #10234d;
 }
 
+.info h3 {
+    color: #10234d;
+}
+
+.info p {
+    color: #334155;
+    line-height: 1.6;
+}
+
+.info b {
+    color: #10234d;
+}
+
 div[data-testid="stForm"] {
     background: white;
     padding: 20px;
@@ -152,34 +161,13 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     color: white;
 }
 
-.footer {
-    text-align: center;
-    color: #64748b;
-    padding: 25px;
-    font-size: 13px;
-}
-
-/* Memperjelas label form */
+/* Memperjelas label */
 .stApp label {
     color: #10234d !important;
     font-weight: 700 !important;
 }
 
-.stApp input,
-.stApp textarea {
-    color: #10234d !important;
-}
-
-.stApp div[data-baseweb="select"] span {
-    color: #10234d !important;
-}
-
-.stApp input::placeholder {
-    color: #64748b !important;
-    opacity: 1 !important;
-}
-
-/* Memperbaiki warna kolom input */
+/* Kolom teks dan angka */
 .stApp input,
 .stApp textarea {
     background-color: #ffffff !important;
@@ -187,6 +175,12 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     border-color: #cbd5e1 !important;
 }
 
+.stApp input::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown */
 div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
     color: #10234d !important;
@@ -197,9 +191,17 @@ div[data-baseweb="select"] span {
     color: #10234d !important;
 }
 
+/* Tombol angka */
 div[data-testid="stNumberInput"] button {
     color: #10234d !important;
     background-color: #ffffff !important;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 13px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -209,25 +211,19 @@ div[data-testid="stNumberInput"] button {
 # ==========================================
 
 st.html("""
-<div class="info">
-    <h3>ⓘ Tentang Sistem</h3>
+<div class="navbar">
+    🚘 Prediksi Harga Mobil
+</div>
 
+<div class="hero">
+    <h1>Temukan Estimasi Harga Mobil Anda</h1>
     <p>
-        Menggunakan algoritma Random Forest Regression
-        untuk memprediksi harga mobil bekas berdasarkan
-        spesifikasi kendaraan.
+        Sistem prediksi harga mobil bekas berdasarkan
+        spesifikasi kendaraan dengan teknologi Machine Learning.
     </p>
-
-    <hr>
-
-    <b>📊 Dataset</b>
-    <p>Iklan mobil bekas OLX tahun 2019.</p>
-
-    <b>⚙️ Metode</b>
-    <p>Random Forest Regression.</p>
-
-    <b>🎯 Tujuan</b>
-    <p>Memberikan estimasi harga mobil bekas.</p>
+    <h3 style="color:white;">
+        🚗 Mudah • Cepat • Informatif
+    </h3>
 </div>
 """)
 
@@ -245,14 +241,14 @@ hasil = None
 
 with kiri:
 
-    st.markdown("""
+    st.html("""
     <div class="card">
         <h3>🚘 Spesifikasi Kendaraan</h3>
         <p>
             Lengkapi informasi mobil untuk mendapatkan estimasi harga.
         </p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     with st.form("form_prediksi"):
 
@@ -384,14 +380,14 @@ with kiri:
             st.error(f"Terjadi kesalahan saat prediksi: {e}")
 
 # ==========================================
-# TAMPILAN HASIL
+# TAMPILAN HASIL DAN INFORMASI
 # ==========================================
 
 with kanan:
 
     if hasil is not None:
 
-        st.markdown(f"""
+        st.html(f"""
         <div class="result">
             <h3>✨ Estimasi Harga Mobil</h3>
             <h1>Rp {hasil:,.0f}</h1>
@@ -399,11 +395,11 @@ with kanan:
                 Hasil estimasi berdasarkan spesifikasi kendaraan.
             </p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
     else:
 
-        st.markdown("""
+        st.html("""
         <div class="result">
             <h3>✨ Estimasi Harga Mobil</h3>
             <h1>Siap Memprediksi</h1>
@@ -411,9 +407,10 @@ with kanan:
                 Isi spesifikasi kendaraan, lalu tekan tombol prediksi.
             </p>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
-    st.markdown("""
+    # Tentang Sistem: hanya satu kali dan berada di kolom kanan
+    st.html("""
     <div class="info">
         <h3>ⓘ Tentang Sistem</h3>
 
@@ -434,16 +431,16 @@ with kanan:
         <b>🎯 Tujuan</b>
         <p>Memberikan estimasi harga mobil bekas.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 # ==========================================
 # FOOTER
 # ==========================================
 
-st.markdown("""
+st.html("""
 <div class="footer">
     Prediksi Harga Mobil | Machine Learning - Random Forest Regression
     <br>
     Dataset OLX 2019 • Estimasi, bukan harga pasar real-time.
 </div>
-""", unsafe_allow_html=True)
+""")
