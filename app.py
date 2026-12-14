@@ -178,6 +178,29 @@ div[data-testid="stFormSubmitButton"] > button:hover {
     color: #64748b !important;
     opacity: 1 !important;
 }
+
+/* Memperbaiki warna kolom input */
+.stApp input,
+.stApp textarea {
+    background-color: #ffffff !important;
+    color: #10234d !important;
+    border-color: #cbd5e1 !important;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: #ffffff !important;
+    color: #10234d !important;
+    border-color: #cbd5e1 !important;
+}
+
+div[data-baseweb="select"] span {
+    color: #10234d !important;
+}
+
+div[data-testid="stNumberInput"] button {
+    color: #10234d !important;
+    background-color: #ffffff !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -185,22 +208,28 @@ div[data-testid="stFormSubmitButton"] > button:hover {
 # HEADER APLIKASI
 # ==========================================
 
-st.markdown("""
-<div class="navbar">
-    🚘 Prediksi Harga Mobil
-</div>
+st.html("""
+<div class="info">
+    <h3>ⓘ Tentang Sistem</h3>
 
-<div class="hero">
-    <h1>Temukan Estimasi Harga Mobil Anda</h1>
     <p>
-        Sistem prediksi harga mobil bekas berdasarkan
-        spesifikasi kendaraan dengan teknologi Machine Learning.
+        Menggunakan algoritma Random Forest Regression
+        untuk memprediksi harga mobil bekas berdasarkan
+        spesifikasi kendaraan.
     </p>
-    <h3 style="color:white;">
-        🚗 Mudah • Cepat • Informatif
-    </h3>
+
+    <hr>
+
+    <b>📊 Dataset</b>
+    <p>Iklan mobil bekas OLX tahun 2019.</p>
+
+    <b>⚙️ Metode</b>
+    <p>Random Forest Regression.</p>
+
+    <b>🎯 Tujuan</b>
+    <p>Memberikan estimasi harga mobil bekas.</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 # ==========================================
 # LAYOUT UTAMA
